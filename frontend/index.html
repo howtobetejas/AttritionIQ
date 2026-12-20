@@ -314,8 +314,7 @@ pages.predict=async()=>{
 const REQ=["age","gender","department","job_level","tenure_years","monthly_income","overtime","satisfaction","performance","years_since_promotion","distance_km","num_prev_companies","training_hours","remote_days"];
 pages.import=async()=>{
   view.innerHTML=`<h1>Import employees</h1><p class="sub">Upload a CSV, and every employee is validated, saved and scored.</p>
-  <div class="card"><p class="small">Required columns: <code>${REQ.join(", ")}</code>. Optional: <code>external_id</code> (generated automatically if missing). Extra columns such as <code>attrition</code> are ignored.</p>
-  <div class="flex"><button class="btn sm" id="i-t">Download template</button><button class="btn sm" id="i-s">Download sample (${DEMO.employees.length} employees)</button></div>
+  <button class="btn sm" id="i-t">Download template</button><button class="btn sm" id="i-s">Download sample (${DEMO.employees.length} employees)</button></div>
   <div class="gap"><label for="i-f">CSV file</label><input type="file" id="i-f" accept=".csv,text/csv"></div><p id="i-chk" class="note"></p>
   <div class="flex gap"><button class="btn p" id="i-go" disabled>Import &amp; score</button></div></div><div id="i-out" class="mt"></div>`;
   const feats=Object.keys(DEMO.employees[0]).filter(k=>REQ.includes(k));
